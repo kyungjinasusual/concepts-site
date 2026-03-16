@@ -32,3 +32,10 @@ Deploying means putting your site on the internet so anyone with the URL can vis
 
 ## 11. Static vs Dynamic
 A static site is just files — HTML, CSS, JavaScript — served as-is. No database, no server-side logic. A dynamic site generates pages on the fly based on data. Our concepts site is static, which makes it simple to deploy.
+
+## 12. Git & Version Control
+Git tracks every change you make to your code. It saves "commits" — snapshots of your project at a point in time. You can always see what changed, when it changed, and go back if something breaks. Key workflow: `git add` (stage) → `git commit` (save) → `git log` (view history).
+
+## 13. GitHub
+GitHub is like a backup drive in the cloud for your Git repositories. It stores your code online so it's safe, shareable, and accessible from anywhere. You push commits from your machine to GitHub, and anyone can see the code if the repo is public.
+A static site is just files — HTML, CSS, JavaScript — served as-is. No database, no server-side logic. A dynamic site generates pages on the fly based on data. Our concepts site is static, which makes it simple to deploy.
