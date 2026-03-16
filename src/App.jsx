@@ -337,6 +337,108 @@ function PackageManagerDemo() {
   )
 }
 
+function GitDemo() {
+  const [commits, setCommits] = useState([
+    { id: 'a1b2c3d', message: 'Initial commit', files: 19 },
+  ])
+  const [staged, setStaged] = useState([])
+  const [files] = useState([
+    { name: 'App.jsx', status: 'modified' },
+    { name: 'concepts.md', status: 'modified' },
+    { name: 'new-feature.jsx', status: 'new' },
+  ])
+
+  const stageFile = (name) => {
+    if (!staged.includes(name)) {
+      setStaged([...staged, name])
+    }
+  }
+
+  const commitChanges = () => {
+    if (staged.length === 0) return
+    const newCommit = {
+      id: Math.random().toString(36).substring(2, 9),
+      message: `Update ${staged.length} file${staged.length > 1 ? 's' : ''}`,
+      files: staged.length,
+    }
+    setCommits([newCommit, ...commits])
+    setStaged([])
+  }
+
+  return (
+    <div className="demo-box">
+      <div style={{ marginBottom: '20px' }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
+          Changed files (click to stage)
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          {files.map(f => (
+            <div
+              key={f.name}
+              onClick={() => stageFile(f.name)}
+              style={{
+                fontFamily: 'var(--mono)',
+                fontSize: '13px',
+                padding: '6px 12px',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                border: '1px solid var(--line)',
+                background: staged.includes(f.name) ? 'var(--accent-strong)' : 'var(--bg-subtle)',
+                color: staged.includes(f.name) ? '#fff' : 'var(--text)',
+                transition: 'all 120ms ease',
+              }}
+            >
+              <span style={{ color: staged.includes(f.name) ? '#4ade80' : (f.status === 'new' ? 'var(--accent-color)' : 'var(--text-muted)'), marginRight: '8px' }}>
+                {f.status === 'new' ? '+' : '~'}
+              </span>
+              {f.name}
+              {staged.includes(f.name) && <span style={{ float: 'right', fontSize: '11px' }}>staged</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+        <button
+          className="toggle-btn"
+          onClick={commitChanges}
+          style={staged.length > 0 ? { background: 'var(--accent-strong)', borderColor: 'var(--accent-strong)', color: '#fff' } : { opacity: 0.5 }}
+        >
+          {staged.length > 0 ? `Commit ${staged.length} file${staged.length > 1 ? 's' : ''}` : 'Stage files first'}
+        </button>
+      </div>
+
+      <div>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
+          Commit history
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          {commits.map((c, i) => (
+            <div
+              key={i}
+              style={{
+                fontFamily: 'var(--mono)',
+                fontSize: '13px',
+                padding: '6px 12px',
+                borderRadius: '6px',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--line)',
+                display: 'flex',
+                gap: '12px',
+                alignItems: 'center',
+              }}
+            >
+              <span style={{ color: 'var(--accent-color)', minWidth: '60px' }}>{c.id}</span>
+              <span style={{ color: 'var(--text)' }}>{c.message}</span>
+              <span style={{ color: 'var(--text-muted)', marginLeft: 'auto', fontSize: '11px' }}>{c.files} files</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // --- Main App ---
 
 function App() {
@@ -523,6 +625,20 @@ function App() {
             </div>
           </div>
         </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      {/* Concept 12: Git & Version Control */}
+      <section className="concept-section">
+        <span className="section-label">version control</span>
+        <h2>Git</h2>
+        <p className="explanation">
+          Git tracks every change you make to your code. Think of it like "Save As"
+          on steroids — it remembers not just the current version, but every version
+          ever. If something breaks, you rewind.
+        </p>
+        <GitDemo />
       </section>
     </>
   )
